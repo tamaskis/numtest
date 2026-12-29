@@ -19,25 +19,27 @@ use crate::compare::Compare;
 /// # Examples
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_equal;
 ///
 /// assert_equal!(2.0, 2.0)
 /// ```
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_equal;
 ///
 /// assert_equal!(f64::NAN, f64::NAN)
 /// ```
 ///
 /// ```should_panic
-/// use numtest::*;
+/// use numtest::assert_equal;
 ///
 /// assert_equal!(2.0, 2.01)
 /// ```
 #[macro_export]
 macro_rules! assert_equal {
     ($a:expr, $b:expr) => {{
+        #[allow(unused_imports)]
+        use $crate::Compare as _;
         let are_equal = ($a).is_equal_numtest($b);
         if !are_equal {
             panic!(
@@ -68,19 +70,21 @@ macro_rules! assert_equal {
 /// # Examples
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_equal_to_decimal;
 ///
 /// assert_equal_to_decimal!(2.0, 2.012, 2)
 /// ```
 ///
 /// ```should_panic
-/// use numtest::*;
+/// use numtest::assert_equal_to_decimal;
 ///
 /// assert_equal_to_decimal!(2.0, 2.012, 4)
 /// ```
 #[macro_export]
 macro_rules! assert_equal_to_decimal {
     ($a:expr, $b:expr, $decimal:expr) => {{
+        #[allow(unused_imports)]
+        use $crate::Compare as _;
         let (are_equal, actual_decimal) = $a.is_equal_to_decimal_numtest($b, $decimal);
         if !are_equal {
             panic!(
@@ -112,19 +116,21 @@ macro_rules! assert_equal_to_decimal {
 /// # Examples
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_equal_to_atol;
 ///
 /// assert_equal_to_atol!(2.0, 2.00001, 1e-3);
 /// ```
 ///
 /// ```should_panic
-/// use numtest::*;
+/// use numtest::assert_equal_to_atol;
 ///
 /// assert_equal_to_atol!(2.0, 2.00001, 1e-6);
 /// ```
 #[macro_export]
 macro_rules! assert_equal_to_atol {
     ($a:expr, $b:expr, $atol:expr) => {{
+        #[allow(unused_imports)]
+        use $crate::Compare as _;
         let (are_equal, abs_diff) = $a.is_equal_to_atol_numtest($b, $atol);
         if !are_equal {
             panic!(
@@ -156,19 +162,21 @@ macro_rules! assert_equal_to_atol {
 /// # Examples
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_equal_to_rtol;
 ///
 /// assert_equal_to_rtol!(2.0, 2.01, 0.05);
 /// ```
 ///
 /// ```should_panic
-/// use numtest::*;
+/// use numtest::assert_equal_to_rtol;
 ///
 /// assert_equal_to_rtol!(2.0, 2.01, 1e-5);
 /// ```
 #[macro_export]
 macro_rules! assert_equal_to_rtol {
     ($a:expr, $b:expr, $rtol:expr) => {{
+        #[allow(unused_imports)]
+        use $crate::Compare as _;
         let (are_equal, rel_diff) = $a.is_equal_to_rtol_numtest($b, $rtol);
         if !are_equal {
             panic!(
@@ -182,7 +190,7 @@ macro_rules! assert_equal_to_rtol {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
+    use super::Compare;
 
     #[test]
     fn assert_equal_should_pass() {
@@ -315,5 +323,23 @@ mod tests {
     )]
     fn assert_equal_to_rtol_should_fail_3() {
         assert_equal_to_rtol!(1234.2222_f64, 1234.2223_f64, 1e-15);
+    }
+
+    #[test]
+    fn reference_as_first_argument() {
+        let a = &2.0_f64;
+        assert_equal!(a, 2.0);
+        assert_equal_to_decimal!(a, 2.01, 1);
+        assert_equal_to_atol!(a, 2.01, 0.1);
+        assert_equal_to_rtol!(a, 2.01, 0.1);
+    }
+
+    #[test]
+    fn generic_over_compare() {
+        fn check<T: Compare>(a: T, b: T) {
+            assert_equal!(a, b);
+        }
+        check(1.0_f32, 1.0_f32);
+        check(f64::NAN, f64::NAN);
     }
 }

@@ -117,7 +117,7 @@ macro_rules! get_mismatched_elements_str {
 ///
 /// ```
 /// use ndarray::{Array1, Array2};
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let arr_1d = Array1::from_vec(vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6]);
 /// let arr_2d = Array2::from_shape_vec((2, 3), vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6]).unwrap();
@@ -133,7 +133,7 @@ macro_rules! get_mismatched_elements_str {
 /// [`std::array`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let arr1 = [1.1, 2.2, 3.3];
 /// let arr2 = [1.1, 2.2, 3.3];
@@ -143,7 +143,7 @@ macro_rules! get_mismatched_elements_str {
 /// [`Vec`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let vec1 = vec![1.1, 2.2, 3.3];
 /// let vec2 = vec![1.1, 2.2, 3.3];
@@ -154,7 +154,7 @@ macro_rules! get_mismatched_elements_str {
 ///
 /// ```
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let arr1 = Array1::from_vec(vec![1.1, 2.2, 3.3]);
 /// let arr2 = Array1::from_vec(vec![1.1, 2.2, 3.3]);
@@ -165,7 +165,7 @@ macro_rules! get_mismatched_elements_str {
 ///
 /// ```
 /// use nalgebra::Vector3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let arr1 = Vector3::new(1.1, 2.2, 3.3);
 /// let arr2 = Vector3::new(1.1, 2.2, 3.3);
@@ -177,7 +177,7 @@ macro_rules! get_mismatched_elements_str {
 /// ```
 /// use nalgebra::Vector3;
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let std_arr = [1.1, 2.2, 3.3];
 /// let std_vec = vec![1.1, 2.2, 3.3];
@@ -193,7 +193,7 @@ macro_rules! get_mismatched_elements_str {
 ///
 /// ```
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let arr1 = Array2::from_shape_vec(
 ///     (3, 3), vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9],
@@ -208,7 +208,7 @@ macro_rules! get_mismatched_elements_str {
 ///
 /// ```
 /// use nalgebra::Matrix3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let mat1 = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let mat2 = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
@@ -221,7 +221,7 @@ macro_rules! get_mismatched_elements_str {
 /// ```should_panic
 /// use nalgebra::Matrix3;
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal;
 ///
 /// let mat = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let arr = Array2::from_shape_vec(
@@ -233,12 +233,14 @@ macro_rules! get_mismatched_elements_str {
 macro_rules! assert_arrays_equal {
     ($arr1:expr, $arr2:expr) => {
         // Assert that the two arrays have the same number of elements.
-        let (count1, count2) = count_elements!($arr1, $arr2);
-        validate_counts!(count1, count2);
+        let (count1, count2) = $crate::count_elements!($arr1, $arr2);
+        $crate::validate_counts!(count1, count2);
 
         // Track the indices of mismatched elements.
         let mut idx_mismatched: Vec<usize> = Vec::new();
         for (idx, (a, b)) in $arr1.iter().zip($arr2.iter()).enumerate() {
+            #[allow(unused_imports)]
+            use $crate::Compare as _;
             let equal = a.is_equal_numtest(*b);
             if !equal {
                 idx_mismatched.push(idx);
@@ -248,7 +250,12 @@ macro_rules! assert_arrays_equal {
         // Panic if equality not satisfied.
         if idx_mismatched.len() > 0 {
             let mut mismatched_str = String::new();
-            get_mismatched_elements_str!($arr1, $arr2, &idx_mismatched, &mut mismatched_str);
+            $crate::get_mismatched_elements_str!(
+                $arr1,
+                $arr2,
+                &idx_mismatched,
+                &mut mismatched_str
+            );
             panic!(
                 "\nThe two array-like structs are not exactly equal.\n --> Mismatched \
                 Elements: {}/{}\n\n{}",
@@ -299,7 +306,7 @@ macro_rules! assert_arrays_equal {
 ///
 /// ```
 /// use ndarray::{Array1, Array2};
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let arr_1d = Array1::from_vec(vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6]);
 /// let arr_2d = Array2::from_shape_vec((2, 3), vec![1.1, 2.22, 3.33, 4.4, 5.55, 6.66]).unwrap();
@@ -315,7 +322,7 @@ macro_rules! assert_arrays_equal {
 /// [`std::array`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let arr1 = [1.1, 2.2, 3.3];
 /// let arr2 = [1.11, 2.22, 3.33];
@@ -325,7 +332,7 @@ macro_rules! assert_arrays_equal {
 /// [`Vec`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let vec1 = vec![1.1, 2.2, 3.3];
 /// let vec2 = vec![1.11, 2.22, 3.33];
@@ -336,7 +343,7 @@ macro_rules! assert_arrays_equal {
 ///
 /// ```
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let arr1 = Array1::from_vec(vec![1.1, 2.2, 3.3]);
 /// let arr2 = Array1::from_vec(vec![1.1, 2.22, 3.33]);
@@ -347,7 +354,7 @@ macro_rules! assert_arrays_equal {
 ///
 /// ```
 /// use nalgebra::Vector3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let arr1 = Vector3::new(1.1, 2.2, 3.3);
 /// let arr2 = Vector3::new(1.1, 2.22, 3.33);
@@ -359,7 +366,7 @@ macro_rules! assert_arrays_equal {
 /// ```
 /// use nalgebra::Vector3;
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let std_arr = [1.1, 2.2, 3.3];
 /// let std_vec = vec![1.1, 2.22, 3.33];
@@ -375,7 +382,7 @@ macro_rules! assert_arrays_equal {
 ///
 /// ```
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let arr1 = Array2::from_shape_vec(
 ///     (3, 3), vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9],
@@ -390,7 +397,7 @@ macro_rules! assert_arrays_equal {
 ///
 /// ```
 /// use nalgebra::Matrix3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let mat1 = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let mat2 = Matrix3::new(1.1, 2.22, 3.3, 4.4, 5.55, 6.66, 7.7, 8.88, 9.99);
@@ -403,7 +410,7 @@ macro_rules! assert_arrays_equal {
 /// ```should_panic
 /// use nalgebra::Matrix3;
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_decimal;
 ///
 /// let mat = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let arr = Array2::from_shape_vec(
@@ -418,12 +425,14 @@ macro_rules! assert_arrays_equal_to_decimal {
         let mut min_precision = i32::MAX;
 
         // Assert that the two arrays have the same number of elements.
-        let (count1, count2) = count_elements!($arr1, $arr2);
-        validate_counts!(count1, count2);
+        let (count1, count2) = $crate::count_elements!($arr1, $arr2);
+        $crate::validate_counts!(count1, count2);
 
         // Track the indices of mismatched elements and the smallest precision that is satisfied.
         let mut idx_mismatched: Vec<usize> = Vec::new();
         for (idx, (a, b)) in $arr1.iter().zip($arr2.iter()).enumerate() {
+            #[allow(unused_imports)]
+            use $crate::Compare as _;
             let (equal, precision) = a.is_equal_to_decimal_numtest(*b, $decimal);
             if !equal {
                 idx_mismatched.push(idx);
@@ -434,7 +443,12 @@ macro_rules! assert_arrays_equal_to_decimal {
         // Panic if equality not satisfied.
         if idx_mismatched.len() > 0 {
             let mut mismatched_str = String::new();
-            get_mismatched_elements_str!($arr1, $arr2, &idx_mismatched, &mut mismatched_str);
+            $crate::get_mismatched_elements_str!(
+                $arr1,
+                $arr2,
+                &idx_mismatched,
+                &mut mismatched_str
+            );
             panic!(
                 "\nThe two array-like structs are not equal to {} decimal places.\n --> Mismatched \
                 Elements: {}/{}\n --> Maximum Decimal Places of Precision: {}\n\n{}",
@@ -488,7 +502,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 ///
 /// ```
 /// use ndarray::{Array1, Array2};
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let arr_1d = Array1::from_vec(vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6]);
 /// let arr_2d = Array2::from_shape_vec((2, 3), vec![1.1, 2.22, 3.33, 4.4, 5.55, 6.66]).unwrap();
@@ -504,7 +518,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 /// [`std::array`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let arr1 = [1.1, 2.2, 3.3];
 /// let arr2 = [1.11, 2.22, 3.33];
@@ -514,7 +528,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 /// [`Vec`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let vec1 = vec![1.1, 2.2, 3.3];
 /// let vec2 = vec![1.11, 2.22, 3.33];
@@ -525,7 +539,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 ///
 /// ```
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let arr1 = Array1::from_vec(vec![1.1, 2.2, 3.3]);
 /// let arr2 = Array1::from_vec(vec![1.1, 2.22, 3.33]);
@@ -536,7 +550,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 ///
 /// ```
 /// use nalgebra::Vector3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let arr1 = Vector3::new(1.1, 2.2, 3.3);
 /// let arr2 = Vector3::new(1.1, 2.22, 3.33);
@@ -548,7 +562,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 /// ```
 /// use nalgebra::Vector3;
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let std_arr = [1.1, 2.2, 3.3];
 /// let std_vec = vec![1.1, 2.22, 3.33];
@@ -564,7 +578,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 ///
 /// ```
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let arr1 = Array2::from_shape_vec(
 ///     (3, 3), vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9],
@@ -579,7 +593,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 ///
 /// ```
 /// use nalgebra::Matrix3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let mat1 = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let mat2 = Matrix3::new(1.1, 2.22, 3.3, 4.4, 5.55, 6.66, 7.7, 8.88, 9.99);
@@ -592,7 +606,7 @@ macro_rules! assert_arrays_equal_to_decimal {
 /// ```should_panic
 /// use nalgebra::Matrix3;
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_atol;
 ///
 /// let mat = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let arr = Array2::from_shape_vec(
@@ -607,12 +621,14 @@ macro_rules! assert_arrays_equal_to_atol {
         let mut max_abs_diff: f64 = 0.0;
 
         // Assert that the two arrays have the same number of elements.
-        let (count1, count2) = count_elements!($arr1, $arr2);
-        validate_counts!(count1, count2);
+        let (count1, count2) = $crate::count_elements!($arr1, $arr2);
+        $crate::validate_counts!(count1, count2);
 
         // Track the indices of mismatched elements and the larget absolute difference.
         let mut idx_mismatched: Vec<usize> = Vec::new();
         for (idx, (a, b)) in $arr1.iter().zip($arr2.iter()).enumerate() {
+            #[allow(unused_imports)]
+            use $crate::Compare as _;
             let (equal, abs_diff) = a.is_equal_to_atol_numtest(*b, $atol);
             if !equal {
                 idx_mismatched.push(idx);
@@ -623,7 +639,12 @@ macro_rules! assert_arrays_equal_to_atol {
         // Panic if equality not satisfied.
         if idx_mismatched.len() > 0 {
             let mut mismatched_str = String::new();
-            get_mismatched_elements_str!($arr1, $arr2, &idx_mismatched, &mut mismatched_str);
+            $crate::get_mismatched_elements_str!(
+                $arr1,
+                $arr2,
+                &idx_mismatched,
+                &mut mismatched_str
+            );
             panic!(
                 "\nThe two array-like structs are not equal to an absolute tolerance of {}.\n --> \
                 Mismatched Elements: {}/{}\n --> Largest Absolute Difference: {}\n\n{}",
@@ -677,7 +698,7 @@ macro_rules! assert_arrays_equal_to_atol {
 ///
 /// ```
 /// use ndarray::{Array1, Array2};
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let arr_1d = Array1::from_vec(vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6]);
 /// let arr_2d = Array2::from_shape_vec((2, 3), vec![1.1, 2.22, 3.33, 4.4, 5.55, 6.66]).unwrap();
@@ -693,7 +714,7 @@ macro_rules! assert_arrays_equal_to_atol {
 /// [`std::array`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let arr1 = [1.1, 2.2, 3.3];
 /// let arr2 = [1.11, 2.22, 3.33];
@@ -703,7 +724,7 @@ macro_rules! assert_arrays_equal_to_atol {
 /// [`Vec`]
 ///
 /// ```
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let vec1 = vec![1.1, 2.2, 3.3];
 /// let vec2 = vec![1.11, 2.22, 3.33];
@@ -714,7 +735,7 @@ macro_rules! assert_arrays_equal_to_atol {
 ///
 /// ```
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let arr1 = Array1::from_vec(vec![1.1, 2.2, 3.3]);
 /// let arr2 = Array1::from_vec(vec![1.1, 2.22, 3.33]);
@@ -725,7 +746,7 @@ macro_rules! assert_arrays_equal_to_atol {
 ///
 /// ```
 /// use nalgebra::Vector3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let arr1 = Vector3::new(1.1, 2.2, 3.3);
 /// let arr2 = Vector3::new(1.1, 2.22, 3.33);
@@ -737,7 +758,7 @@ macro_rules! assert_arrays_equal_to_atol {
 /// ```
 /// use nalgebra::Vector3;
 /// use ndarray::Array1;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let std_arr = [1.1, 2.2, 3.3];
 /// let std_vec = vec![1.1, 2.22, 3.33];
@@ -753,7 +774,7 @@ macro_rules! assert_arrays_equal_to_atol {
 ///
 /// ```
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let arr1 = Array2::from_shape_vec(
 ///     (3, 3), vec![1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9],
@@ -768,7 +789,7 @@ macro_rules! assert_arrays_equal_to_atol {
 ///
 /// ```
 /// use nalgebra::Matrix3;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let mat1 = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let mat2 = Matrix3::new(1.1, 2.22, 3.3, 4.4, 5.55, 6.66, 7.7, 8.88, 9.99);
@@ -781,7 +802,7 @@ macro_rules! assert_arrays_equal_to_atol {
 /// ```should_panic
 /// use nalgebra::Matrix3;
 /// use ndarray::Array2;
-/// use numtest::*;
+/// use numtest::assert_arrays_equal_to_rtol;
 ///
 /// let mat = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 /// let arr = Array2::from_shape_vec(
@@ -796,12 +817,14 @@ macro_rules! assert_arrays_equal_to_rtol {
         let mut max_rel_diff: f64 = 0.0;
 
         // Assert that the two arrays have the same number of elements.
-        let (count1, count2) = count_elements!($arr1, $arr2);
-        validate_counts!(count1, count2);
+        let (count1, count2) = $crate::count_elements!($arr1, $arr2);
+        $crate::validate_counts!(count1, count2);
 
         // Track the indices of mismatched elements and the larget relative difference.
         let mut idx_mismatched: Vec<usize> = Vec::new();
         for (idx, (a, b)) in $arr1.iter().zip($arr2.iter()).enumerate() {
+            #[allow(unused_imports)]
+            use $crate::Compare as _;
             let (equal, rel_diff) = a.is_equal_to_rtol_numtest(*b, $rtol);
             if !equal {
                 idx_mismatched.push(idx);
@@ -812,7 +835,12 @@ macro_rules! assert_arrays_equal_to_rtol {
         // Panic if equality not satisfied.
         if idx_mismatched.len() > 0 {
             let mut mismatched_str = String::new();
-            get_mismatched_elements_str!($arr1, $arr2, &idx_mismatched, &mut mismatched_str);
+            $crate::get_mismatched_elements_str!(
+                $arr1,
+                $arr2,
+                &idx_mismatched,
+                &mut mismatched_str
+            );
             panic!(
                 "\nThe two array-like structs are not equal to a relative tolerance of {}.\n --> \
                 Mismatched Elements: {}/{}\n --> Largest Relative Difference: {}\n\n{}",
@@ -828,7 +856,6 @@ macro_rules! assert_arrays_equal_to_rtol {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use nalgebra::{Matrix3, Vector3};
     use ndarray::{Array1, Array2};
 
@@ -1238,5 +1265,19 @@ mod tests {
         let mat1 = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
         let mat2 = Matrix3::new(1.1, 2.22, 3.33, 4.4, 5.55, 6.66, 7.7, 8.88, 9.99);
         assert_arrays_equal_to_rtol!(&mat1, &mat2, 0.001);
+    }
+
+    #[test]
+    #[should_panic(
+        expected = "\nThe two arrays must have the same number of elements.\n --> arr1 num elements: 2\n --> arr2 num elements: 3\n"
+    )]
+    fn test_different_lengths() {
+        assert_arrays_equal!([1.0, 2.0], [1.0, 2.0, 3.0]);
+    }
+
+    #[test]
+    fn test_empty_arrays() {
+        let empty: [f64; 0] = [];
+        assert_arrays_equal!(&empty, &empty);
     }
 }

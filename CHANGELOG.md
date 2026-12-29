@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0
+
+1. Assertion macros can now be used without importing the `Compare` trait or the helper macros (`count_elements`, `validate_counts`, and `get_mismatched_elements_str`).
+
 ## 0.7.0
 
 1. Combined the `Precision` trait into the `Compare` trait, after which the `Precision` trait was removed.

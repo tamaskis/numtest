@@ -1,6 +1,6 @@
 [package]
 name = "numtest"
-version = "0.7.0"
+version = "0.8.0"
 authors = ["Tamas Kis"]
 edition = "2024"
 description = "Unit testing for numerical methods."
@@ -13,6 +13,7 @@ license = "MIT OR Apache-2.0"
 exclude = [".github/", ".vscode/", "book/", ".gitignore", "Cargo.lock"]
 
 [package.metadata.docs.rs]
+all-features = true
 rustdoc-args = [ "--html-in-header", "src/docs-header.html" ]
 
 [dev-dependencies]
