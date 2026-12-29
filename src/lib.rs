@@ -34,7 +34,7 @@
 //! # Equality assertions for floats
 //!
 //! ```
-//! use numtest::*;
+//! use numtest::{assert_equal, assert_equal_to_atol, assert_equal_to_decimal, assert_equal_to_rtol};
 //!
 //! assert_equal!(2.0, 2.0);
 //! assert_equal_to_decimal!(2.0, 2.012, 1);
@@ -45,7 +45,7 @@
 //! # Equality assertions for arrays
 //!
 //! ```
-//! use numtest::*;
+//! use numtest::assert_arrays_equal;
 //!
 //! let arr1 = [1.1, 2.2, 3.3];
 //! let arr2 = [1.1, 2.2, 3.3];
@@ -54,7 +54,7 @@
 //! ```
 //!
 //! ```
-//! use numtest::*;
+//! use numtest::assert_arrays_equal_to_decimal;
 //!
 //! let arr1 = [1.1, 2.2, 3.3];
 //! let arr2 = [1.1, 2.22, 3.33];
@@ -65,7 +65,7 @@
 //! ```
 //! use nalgebra::Vector3;
 //! use ndarray::Array1;
-//! use numtest::*;
+//! use numtest::{assert_arrays_equal_to_atol, assert_arrays_equal_to_decimal, assert_arrays_equal_to_rtol};
 //!
 //! let std_arr = [1.1, 2.2, 3.3];
 //! let std_vec = vec![1.1, 2.22, 3.33];
@@ -79,7 +79,7 @@
 //!
 //! ```
 //! use nalgebra::Matrix3;
-//! use numtest::*;
+//! use numtest::assert_arrays_equal_to_decimal;
 //!
 //! let mat1 = Matrix3::new(1.1, 2.2, 3.3, 4.4, 5.5, 6.6, 7.7, 8.8, 9.9);
 //! let mat2 = Matrix3::new(1.1, 2.22, 3.33, 4.4, 5.55, 6.66, 7.7, 8.88, 9.99);
@@ -92,9 +92,9 @@
 #![allow(clippy::float_cmp, clippy::unreadable_literal)]
 
 // Module declarations.
-pub(crate) mod assert_array;
-pub(crate) mod assert_float;
-pub(crate) mod compare;
+mod assert_array;
+mod assert_float;
+mod compare;
 
 // Re-exports.
 pub use crate::compare::Compare;
