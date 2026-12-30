@@ -88,8 +88,8 @@
 //! ```
 
 // Linter setup.
-#![warn(missing_docs, warnings, clippy::all, clippy::pedantic, clippy::cargo)]
-#![allow(clippy::float_cmp, clippy::unreadable_literal)]
+#![warn(missing_docs, clippy::all, clippy::pedantic, clippy::cargo)]
+#![deny(rustdoc::broken_intra_doc_links)]
 
 // Module declarations.
 mod assert_array;
