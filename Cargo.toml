@@ -1,8 +1,9 @@
 [package]
 name = "numtest"
-version = "0.8.0"
+version = "0.9.0"
 authors = ["Tamas Kis"]
 edition = "2024"
+rust-version = "1.90"
 description = "Unit testing for numerical methods."
 keywords = ["testing", "numerical", "mathematics", "assertions"]
 categories = ["development-tools::testing", "science", "mathematics"]
@@ -10,7 +11,7 @@ documentation = "https://docs.rs/numtest"
 repository = "https://github.com/tamaskis/numtest"
 license = "MIT OR Apache-2.0"
 
-exclude = [".github/", ".vscode/", "book/", ".gitignore", "Cargo.lock"]
+exclude = [".gitignore", ".github/", ".vscode/", "Cargo.lock", "book/"]
 
 [package.metadata.docs.rs]
 all-features = true

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0
+
+1. Specified the minimum supported Rust version (`rust-version = "1.90"`) in `Cargo.toml`.
+
 ## 0.8.0
 
 1. Assertion macros can now be used without importing the `Compare` trait or the helper macros (`count_elements`, `validate_counts`, and `get_mismatched_elements_str`).

@@ -341,6 +341,7 @@ macro_rules! impl_compare {
             }
 
             // Implements the is_equal_numtest method.
+            #[allow(clippy::float_cmp)]
             fn is_equal_numtest(&self, other: Self) -> bool {
                 // Edge case: NaNs.
                 if self.is_nan_numtest() || other.is_nan_numtest() {
@@ -352,6 +353,7 @@ macro_rules! impl_compare {
             }
 
             // Implements the is_equal_to_decimal_numtest method.
+            #[allow(clippy::float_cmp)]
             fn is_equal_to_decimal_numtest(&self, other: Self, decimal: i32) -> (bool, i32) {
                 // Edge case: NaNs.
                 if self.is_nan_numtest() || other.is_nan_numtest() {
@@ -404,6 +406,7 @@ macro_rules! impl_compare {
             }
 
             // Implements the is_equal_to_atol_numtest method.
+            #[allow(clippy::float_cmp)]
             fn is_equal_to_atol_numtest(&self, other: Self, atol: Self) -> (bool, Self) {
                 // Edge case: both are NaNs.
                 if self.is_nan_numtest() && other.is_nan_numtest() {
@@ -429,6 +432,7 @@ macro_rules! impl_compare {
             }
 
             // Implements the is_equal_to_rtol_numtest method.
+            #[allow(clippy::float_cmp)]
             fn is_equal_to_rtol_numtest(&self, other: Self, rtol: Self) -> (bool, Self) {
                 // Edge case: both are 0.
                 if (*self == 0.0) && (other == 0.0) {
@@ -469,6 +473,7 @@ impl_compare!(f32, 7);
 impl_compare!(f64, 15);
 
 #[cfg(test)]
+#[allow(clippy::unreadable_literal)]
 mod tests {
     use super::*;
 

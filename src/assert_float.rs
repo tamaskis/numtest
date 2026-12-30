@@ -189,6 +189,7 @@ macro_rules! assert_equal_to_rtol {
 }
 
 #[cfg(test)]
+#[allow(clippy::unreadable_literal)]
 mod tests {
     use super::Compare;
 

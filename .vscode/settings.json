@@ -1,11 +1,21 @@
 {
-    // general settings (https://doc.rust-lang.org/nightly/style-guide/)
+    // General settings (https://doc.rust-lang.org/nightly/style-guide/).
     "editor.tabSize": 4,
     "editor.rulers": [100],
-    // autoformatting
+    // Autoformatting.
     "[rust]": {
         "editor.defaultFormatter": "rust-lang.rust-analyzer",
         "editor.formatOnSave": true,
     },
-    "rust-analyzer.check.command": "clippy"
+    // Linting.
+    "rust-analyzer.check.command": "clippy",
+    "rust-analyzer.cargo.features": "all",  // Ensures all #[cfg(feature = "...")] blocks are active in analysis.
+    "rust-analyzer.check.features": "all",  // Ensures cargo check runs with all features enabled.
+    // Hide files from VS Code.
+    "files.exclude": {
+        "**/node_modules": true,
+        "**/dist": true,
+        "**/build": true,
+        "**/.git": true
+    }
 }
